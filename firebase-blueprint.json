@@ -1,0 +1,148 @@
+{
+  "entities": {
+    "employee": {
+      "title": "Employee",
+      "description": "Employee database entry with privilege controls",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "pin": { "type": "string" },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "cashier", "waiter", "kitchen"] },
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "blocked"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "username", "pin", "role", "name", "status"]
+    },
+    "menuItem": {
+      "title": "Menu Item",
+      "description": "Menu listing with price constraints",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string", "enum": ["drinks", "food", "cards", "amenities", "other"] },
+        "isLaptopTimer": { "type": "boolean" }
+      },
+      "required": ["id", "name", "price", "category"]
+    },
+    "table": {
+      "title": "Cafe Table",
+      "description": "Live active tables containing customer details and order lists",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "customerName": { "type": "string" },
+        "items": { "type": "array" },
+        "laptopTimer": { "type": "object" },
+        "paymentMethod": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "paid", "debt"] },
+        "totalAmount": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "isKitchenReady": { "type": "boolean" }
+      },
+      "required": ["id", "name", "items", "status", "totalAmount"]
+    },
+    "bankPayment": {
+      "title": "Bank Payment Details",
+      "description": "Financial records of transaction tracking bank transfers",
+      "type": "object",
+      "properties": {
+        "tableId": { "type": "string" },
+        "tableName": { "type": "string" },
+        "customerName": { "type": "string" },
+        "amount": { "type": "number" },
+        "senderName": { "type": "string" },
+        "transactionNumber": { "type": "string" },
+        "receivingAccount": { "type": "string" },
+        "managerAccountName": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["tableId", "tableName", "customerName", "amount", "senderName", "transactionNumber", "receivingAccount", "managerAccountName", "date"]
+    },
+    "debt": {
+      "title": "Customer Debt Record",
+      "description": "Unpaid client balances tracked for later collection",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerName": { "type": "string" },
+        "tableName": { "type": "string" },
+        "amount": { "type": "number" },
+        "dafterDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["unpaid", "paid"] },
+        "paidDate": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "customerName", "tableName", "amount", "dafterDate", "status"]
+    },
+    "chatMessage": {
+      "title": "Chat Message",
+      "description": "Real-time communication between cashier, waiters, kitchen, and admins",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "targetRole": { "type": "string" }
+      },
+      "required": ["id", "senderId", "senderName", "senderRole", "text", "timestamp"]
+    },
+    "dailyClosing": {
+      "title": "Daily Cashier Closing session",
+      "description": "Financial accounting record closes at end-of-day",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "closedBy": { "type": "string" },
+        "totalTables": { "type": "number" },
+        "completedTables": { "type": "number" },
+        "debtTables": { "type": "number" },
+        "cashRevenue": { "type": "number" },
+        "bankRevenue": { "type": "number" },
+        "totalRevenue": { "type": "number" },
+        "isClosed": { "type": "boolean" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "date", "closedBy", "totalTables", "completedTables", "debtTables", "cashRevenue", "bankRevenue", "totalRevenue", "isClosed", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/employees/{employeeId}": {
+      "schema": "employee",
+      "description": "Register and configure cafe workers credentials and roles"
+    },
+    "/menuItems/{itemId}": {
+      "schema": "menuItem",
+      "description": "Items, cards, wifi credits, or drinks sold with custom prices"
+    },
+    "/tables/{tableId}": {
+      "schema": "table",
+      "description": "Active tables hosting active order streams and timers"
+    },
+    "/bankPayments/{paymentId}": {
+      "schema": "bankPayment",
+      "description": "Historical audit trails of bank-transfer payments"
+    },
+    "/debts/{debtId}": {
+      "schema": "debt",
+      "description": "Historical logs tracking unsettled guest tables"
+    },
+    "/chatMessages/{messageId}": {
+      "schema": "chatMessage",
+      "description": "Instant text feeds facilitating server communication"
+    },
+    "/dailyClosings/{closingId}": {
+      "schema": "dailyClosing",
+      "description": "Consolidated general ledger sheets logging end-of-day closings"
+    }
+  }
+}

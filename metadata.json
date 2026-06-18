@@ -1,0 +1,8 @@
+{
+  "name": "Cafe Management & Accounting",
+  "description": "An elegant, comprehensive full-stack Cafe Management, POS, Accounting, and RBAC Employee application featuring offline-first storage, real-time sync, live laptop charging timers, and interactive analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
